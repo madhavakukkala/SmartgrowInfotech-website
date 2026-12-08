@@ -14,7 +14,8 @@
     "preview": "node scripts/preview.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "export-verify": "node scripts/export-verify.ts"
+    "export-verify": "node scripts/export-verify.ts",
+    "publish-verify": "node scripts/publish-verify.ts"
   },
   "packageManager": "pnpm@12.11.2",
   "dependencies": {

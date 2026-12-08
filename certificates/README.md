@@ -46,10 +46,12 @@ QR codes point to `smartgrowinfotech.com/verify/<ID>`. That page (`app/verify` i
 After every issue, revoke or delete:
 
 ```text
-pnpm export-verify     # writes output\verify\records.json (counts only in the terminal)
+pnpm publish-verify    # makes output\verify\records.json and uploads it over SSH
 ```
 
-Then in Hostinger hPanel → File Manager, open the folder that **holds** `public_html` (one level up), create `sgit-verify` once, and upload `records.json` into it. Never put it inside `public_html`.
+It uploads to `domains/smartgrowinfotech.com/sgit-verify/records.json`, next to `public_html` (never inside it). Connection details are in `~/.sgit-certificates/hostinger.json` (not in git); the SSH key is `~/.ssh/sgit_hostinger`, added in hPanel → SSH Access. The terminal shows counts only.
+
+`pnpm export-verify` only makes the file, for a manual upload through hPanel → File Manager to the same folder.
 
 The file has, per ID: name, roll no., role, dates, issue date, security code, and the withdrawal date if revoked. No email, no reason, no signature. Records whose signature does not match are left out.
 

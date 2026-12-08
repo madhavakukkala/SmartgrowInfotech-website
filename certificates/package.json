@@ -1,0 +1,32 @@
+{
+  "name": "sgit-certificates",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Smart Grow Infotech internship certificates and offer letters: signed PDFs, single and bulk issuing, local only.",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "bulk": "node scripts/bulk.ts",
+    "keygen": "node scripts/keygen.ts",
+    "preview": "node scripts/preview.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "export-verify": "node scripts/export-verify.ts"
+  },
+  "packageManager": "pnpm@12.11.2",
+  "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
+    "exceljs": "4.4.0",
+    "pdf-lib": "1.17.1",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/qrcode": "1.5.6",
+    "typescript": "5.9.3",
+    "vitest": "5.0.4"
+  }
+}

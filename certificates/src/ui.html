@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__COMPANY__ · Documents</title>
+<style>
+  :root { --teal:#1690B8; --orange:#F18A21; --navy:#0B1B2B; --slate:#50576B; --ink:#212121; --line:#DADDE3; --bg:#F5F7FA; --red:#C0392B; --green:#1E8449; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.5 system-ui, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--navy); color:#fff; padding:14px 28px; display:flex; align-items:center; gap:24px; border-bottom:3px solid var(--orange); }
+  header h1 { font-size:17px; margin:0; font-weight:600; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; }
+  nav button { background:transparent; border:0; color:#cfd8e3; padding:8px 14px; border-radius:6px; cursor:pointer; font:inherit; }
+  nav button.on { background:var(--teal); color:#fff; }
+  main { max-width:1180px; margin:24px auto; padding:0 20px; }
+  section { display:none; background:#fff; border:1px solid var(--line); border-radius:10px; padding:24px; }
+  section.on { display:block; }
+  h2 { margin:0 0 4px; font-size:19px; color:var(--navy); }
+  .hint { color:var(--slate); margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:14px 18px; }
+  label { display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:13px; color:var(--navy); }
+  label small { font-weight:400; color:var(--slate); }
+  input, select, textarea { font:inherit; padding:8px 10px; border:1px solid #c5cad3; border-radius:6px; background:#fff; }
+  textarea { min-height:130px; }
+  .wide { grid-column: 1 / -1; }
+  .check { flex-direction:row; align-items:center; gap:8px; font-weight:400; margin-top:16px; }
+  button.primary { background:var(--teal); color:#fff; border:0; padding:10px 18px; border-radius:6px; font:inherit; font-weight:600; cursor:pointer; margin-top:16px; }
+  button.primary:disabled { opacity:.5; cursor:default; }
+  button.small { font:inherit; font-size:12px; padding:3px 8px; border:1px solid #c5cad3; background:#fff; border-radius:5px; cursor:pointer; margin:1px; }
+  .msg { margin-top:14px; padding:10px 14px; border-radius:6px; white-space:pre-line; display:none; }
+  .msg.err { display:block; background:#fdecea; color:var(--red); }
+  .msg.ok { display:block; background:#e8f6ee; color:var(--green); }
+  .computed { color:var(--slate); font-size:13px; margin-top:6px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#eef6fa; color:var(--navy); position:sticky; top:0; }
+  .tablebox { max-height:520px; overflow:auto; border:1px solid var(--line); border-radius:6px; margin-top:12px; }
+  .bad { color:var(--red); font-weight:600; }
+  .good { color:var(--green); font-weight:600; }
+  .muted { color:var(--slate); }
+  .counts { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .count { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 14px; }
+  .count b { font-size:18px; display:block; color:var(--navy); }
+  .filters { display:flex; gap:10px; align-items:center; margin-top:10px; }
+  pre.mail { background:var(--bg); padding:12px; border-radius:6px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>__COMPANY__ · Documents</h1>
+  <nav id="tabs">
+    <button data-tab="cert" class="on">Certificate</button>
+    <button data-tab="offer">Offer letter</button>
+    <button data-tab="bulk">Bulk upload</button>
+    <button data-tab="list">Issued</button>
+    <button data-tab="verify">Verify</button>
+  </nav>
+</header>
+<main>
+
+<section id="cert" class="on">
+  <h2>Issue a certificate</h2>
+  <p class="hint">For an internship of 3 or 6 months that has ended. The end date is worked out for you.</p>
+  <div class="grid">
+    <label>Full name <small>Exactly as it should be printed</small><input id="c-name" maxlength="80"></label>
+    <label>Roll No. <small>Optional</small><input id="c-roll" maxlength="20"></label>
+    <label>Email <small>Optional, not printed</small><input id="c-email" type="email"></label>
+    <label>Role<select id="c-role"></select></label>
+    <label>Duration<select id="c-months"></select></label>
+    <label>Start date<input id="c-start" type="date"></label>
+    <label>Issue date <small>Blank = today</small><input id="c-issued" type="date"></label>
+    <label class="wide">Work areas <small>One per line (1–8). Filled from the role; edit to match the person's work.</small><textarea id="c-areas"></textarea></label>
+  </div>
+  <div class="computed" id="c-end"></div>
+  <label class="check"><input type="checkbox" id="c-confirm"> I have checked every detail and this person completed the internship.</label>
+  <button class="primary" id="c-go">Issue and download PDF</button>
+  <div class="msg" id="c-msg"></div>
+</section>
+
+<section id="offer">
+  <h2>Issue an offer letter</h2>
+  <p class="hint">3 or 6 months. The letter states the length; the end date is worked out for you.</p>
+  <div class="grid">
+    <label>Full name<input id="o-name" maxlength="80"></label>
+    <label>Roll No. <small>Optional</small><input id="o-roll" maxlength="20"></label>
+    <label>Title<select id="o-title"></select></label>
+    <label>City <small>Optional, printed under the name</small><input id="o-city" maxlength="40"></label>
+    <label>Email <small>Optional, not printed</small><input id="o-email" type="email"></label>
+    <label>Role<select id="o-role"></select></label>
+    <label>Duration<select id="o-months"></select></label>
+    <label>Date of joining<input id="o-start" type="date"></label>
+    <label>Work mode<select id="o-mode"></select></label>
+    <label>Letter date <small>Blank = today</small><input id="o-date" type="date"></label>
+  </div>
+  <div class="computed" id="o-end"></div>
+  <label class="check"><input type="checkbox" id="o-confirm"> I have checked every detail.</label>
+  <button class="primary" id="o-go">Issue and download PDF</button>
+  <div class="msg" id="o-msg"></div>
+</section>
+
+<section id="bulk">
+  <h2>Bulk upload</h2>
+  <p class="hint">Pick these once for the whole file. A value in a row (Role, Duration, Start date, Documents...) wins over these. Rows may give exact dates, e.g. "20-05-2025 to 30-06-2025".</p>
+  <div class="grid">
+    <label class="wide">Excel file (.xlsx)<input id="b-file" type="file" accept=".xlsx"></label>
+    <label>Documents<select id="b-docs"><option value="certificate">Certificate</option><option value="offer">Offer letter</option><option value="both">Both</option></select></label>
+    <label>Role <small>If a row has none</small><select id="b-role"><option value="">(from each row)</option></select></label>
+    <label>Start date <small>If a row has none</small><input id="b-start" type="date"></label>
+    <label>Duration <small>If a row has none</small><select id="b-months"><option value="">(from each row)</option></select></label>
+    <label>Work mode <small>Offer letters</small><select id="b-mode"></select></label>
+    <label>Letter date <small>Offer letters; blank = today</small><input id="b-date" type="date"></label>
+  </div>
+  <label class="check"><input type="checkbox" id="b-proper" checked> Print names in proper capitals ("RAVI KUMAR" becomes "Ravi Kumar")</label>
+  <button class="primary" id="b-check">Check the file</button>
+  <div class="msg" id="b-msg"></div>
+  <div id="b-result" style="display:none">
+    <div class="counts" id="b-counts"></div>
+    <div class="filters"><label class="check" style="margin:0"><input type="checkbox" id="b-only"> Show only rows with problems or notes</label></div>
+    <div class="tablebox"><table><thead><tr><th>Row</th><th>Name</th><th>Roll No.</th><th>Role</th><th>Dates</th><th>Documents</th><th>Status</th><th>Problems / notes</th></tr></thead><tbody id="b-rows"></tbody></table></div>
+    <p><b>Create these documents?</b> Rows with problems are skipped. Fix them in the Excel file and check again.</p>
+    <label class="check"><input type="checkbox" id="b-confirm"> Yes, I have checked the table. Create the documents.</label>
+    <button class="primary" id="b-go">Create documents</button>
+  </div>
+</section>
+
+<section id="list">
+  <h2>Issued documents</h2>
+  <div class="filters"><input id="l-q" placeholder="Search name, roll, role or ID" style="width:320px"> <span class="muted" id="l-count"></span></div>
+  <div class="tablebox" style="max-height:640px"><table><thead><tr><th>ID</th><th>Name</th><th>Roll No.</th><th>Role</th><th>Dates</th><th>Issued</th><th>Status</th><th></th></tr></thead><tbody id="l-rows"></tbody></table></div>
+  <div class="msg" id="l-msg"></div>
+  <div id="l-mail" style="display:none"><h2 style="margin-top:18px">Send mail</h2><p class="hint">Copy this into your email, attach the PDF and send.</p><pre class="mail" id="l-mailtext"></pre></div>
+</section>
+
+<section id="verify">
+  <h2>Verify a document</h2>
+  <p class="hint">Checks the ID against the registry and the signature.</p>
+  <div class="grid"><label>Certificate or offer letter ID<input id="v-id" placeholder="SGIT-2026-PY-7KQ4M9"></label></div>
+  <button class="primary" id="v-go">Verify</button>
+  <div class="msg" id="v-msg"></div>
+</section>
+
+</main>
+<script>
+const CONFIG = "__CONFIG__";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const nice = (iso) => { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+let META = null;
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, { ...opts, headers: { "x-sgit-token": CONFIG.token, ...(opts.json ? { "Content-Type": "application/json" } : {}), ...(opts.headers || {}) }, body: opts.json ? JSON.stringify(opts.json) : opts.body });
+  if (opts.raw) { if (!res.ok) throw new Error((await res.json()).error || res.statusText); return res; }
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+function show(el, text, ok) { el.className = "msg " + (ok ? "ok" : "err"); el.textContent = text; }
+
+function endOf(start, months) {
+  if (!start || !months) return "";
+  const [y, m, d] = start.split("-").map(Number);
+  const total = y * 12 + (m - 1) + Number(months);
+  const year = Math.floor(total / 12), month = total - year * 12;
+  const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const dt = d > last ? new Date(Date.UTC(year, month, last)) : new Date(Date.UTC(year, month, d - 1));
+  return dt.toISOString().slice(0, 10);
+}
+
+async function download(id) {
+  const res = await api(`/api/pdf/${encodeURIComponent(id)}`, { raw: true });
+  const name = /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") || "")?.[1] || `${id}.pdf`;
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement("a");
+  a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+// Tabs
+for (const b of document.querySelectorAll("#tabs button")) {
+  b.onclick = () => {
+    for (const x of document.querySelectorAll("#tabs button")) x.classList.toggle("on", x === b);
+    for (const s of document.querySelectorAll("section")) s.classList.toggle("on", s.id === b.dataset.tab);
+    if (b.dataset.tab === "list") loadList();
+  };
+}
+
+function fill(select, items, label = (x) => x, value = (x) => x) {
+  for (const it of items) { const o = document.createElement("option"); o.value = value(it); o.textContent = label(it); select.append(o); }
+}
+
+async function init() {
+  META = await api("/api/meta");
+  for (const id of ["c-role", "o-role", "b-role"]) fill($(id), META.roles, (r) => `${r.title} (${r.code})`, (r) => r.title);
+  for (const id of ["c-months", "o-months", "b-months"]) fill($(id), META.months, (m) => `${m} months`);
+  for (const id of ["o-mode", "b-mode"]) fill($(id), META.modes);
+  fill($("o-title"), META.titles, (t) => t || "(none)");
+  const setAreas = () => { const r = META.roles.find((x) => x.title === $("c-role").value); $("c-areas").value = (r?.areas || []).join("\n"); };
+  $("c-role").onchange = setAreas; setAreas();
+  const certEnd = () => { const e = endOf($("c-start").value, $("c-months").value); $("c-end").textContent = e ? `Internship: ${nice($("c-start").value)} – ${nice(e)}` : ""; };
+  const offerEnd = () => { const e = endOf($("o-start").value, $("o-months").value); $("o-end").textContent = e ? `Internship: ${nice($("o-start").value)} – ${nice(e)}` : ""; };
+  for (const id of ["c-start", "c-months"]) $(id).oninput = certEnd;
+  for (const id of ["o-start", "o-months"]) $(id).oninput = offerEnd;
+}
+
+$("c-go").onclick = async () => {
+  const btn = $("c-go"); btn.disabled = true;
+  try {
+    const r = await api("/api/certificates", { method: "POST", json: {
+      name: $("c-name").value, roll: $("c-roll").value, email: $("c-email").value, role: $("c-role").value,
+      months: Number($("c-months").value), start: $("c-start").value, issued: $("c-issued").value,
+      areas: $("c-areas").value.split("\n"), confirm: $("c-confirm").checked } });
+    show($("c-msg"), `Issued ${r.id}. Downloading ${r.file}`, true);
+    $("c-confirm").checked = false;
+    await download(r.id);
+  } catch (e) { show($("c-msg"), e.message); } finally { btn.disabled = false; }
+};
+
+$("o-go").onclick = async () => {
+  const btn = $("o-go"); btn.disabled = true;
+  try {
+    const r = await api("/api/offer-letters", { method: "POST", json: {
+      name: $("o-name").value, roll: $("o-roll").value, title: $("o-title").value, city: $("o-city").value, email: $("o-email").value,
+      role: $("o-role").value, months: Number($("o-months").value), start: $("o-start").value, mode: $("o-mode").value,
+      letterDate: $("o-date").value, confirm: $("o-confirm").checked } });
+    show($("o-msg"), `Issued ${r.id}. Downloading ${r.file}`, true);
+    $("o-confirm").checked = false;
+    await download(r.id);
+  } catch (e) { show($("o-msg"), e.message); } finally { btn.disabled = false; }
+};
+
+// Bulk
+let CHECK = null;
+function renderBulk() {
+  if (!CHECK) return;
+  const only = $("b-only").checked;
+  const rows = CHECK.rows.filter((r) => !only || r.problems.length || r.notes.length);
+  $("b-rows").innerHTML = rows.map((r) => `<tr><td>${esc(r.ref)}</td><td>${esc(r.name)}</td><td>${esc(r.roll)}</td><td>${esc(r.role)}</td><td>${r.start ? esc(nice(r.start)) + " – " + esc(nice(r.end)) : ""}</td><td>${esc(r.docs)}</td><td class="${r.status === "PROBLEM" ? "bad" : r.status === "OK" ? "good" : "muted"}">${esc(r.status)}</td><td>${r.problems.map((p) => `<div class="bad">${esc(p)}</div>`).join("")}${r.notes.map((n) => `<div class="muted">${esc(n)}</div>`).join("")}</td></tr>`).join("");
+}
+$("b-only").onchange = renderBulk;
+$("b-check").onclick = async () => {
+  const file = $("b-file").files[0];
+  if (!file) return show($("b-msg"), "Choose the Excel file first.");
+  const btn = $("b-check"); btn.disabled = true; $("b-result").style.display = "none";
+  try {
+    const defaults = { properCase: $("b-proper").checked, docs: $("b-docs").value, role: $("b-role").value || undefined, start: $("b-start").value || undefined,
+      months: $("b-months").value ? Number($("b-months").value) : undefined, mode: $("b-mode").value, letterDate: $("b-date").value || undefined };
+    CHECK = await api("/api/bulk/check", { method: "POST", body: await file.arrayBuffer(), headers: { "Content-Type": "application/octet-stream", "x-bulk-defaults": JSON.stringify(defaults) } });
+    const c = CHECK.counts;
+    $("b-counts").innerHTML = [["Rows", c.rows], ["Certificates", c.certificates], ["Offer letters", c.offerLetters], ["Rows with problems", c.problemRows], ["Already issued", c.alreadyIssued], ["Notes", c.notes]]
+      .map(([k, v]) => `<div class="count"><b>${v}</b>${k}</div>`).join("") + CHECK.skipped.map((s) => `<div class="count">Skipped sheet "${esc(s.sheet)}": ${esc(s.reason)}</div>`).join("");
+    renderBulk();
+    $("b-result").style.display = "block"; $("b-msg").className = "msg"; $("b-confirm").checked = false;
+  } catch (e) { show($("b-msg"), e.message); } finally { btn.disabled = false; }
+};
+$("b-go").onclick = async () => {
+  if (!CHECK) return;
+  const btn = $("b-go"); btn.disabled = true; show($("b-msg"), "Creating... this can take a few minutes for hundreds of PDFs.", true);
+  try {
+    const r = await api("/api/bulk/create", { method: "POST", json: { checkId: CHECK.checkId, confirm: $("b-confirm").checked } });
+    show($("b-msg"), `Created ${r.created} PDFs (${r.certificates} certificates, ${r.offerLetters} offer letters).\nFolder: ${r.folder}\nLog: ${r.log}\nNot created: ${r.notCreated} rows.${r.error ? "\n" + r.error : ""}`, !r.error);
+    CHECK = null; $("b-result").style.display = "none";
+  } catch (e) { show($("b-msg"), e.message); } finally { btn.disabled = false; }
+};
+
+// Issued list
+let DOCS = [];
+async function loadList() {
+  try { DOCS = (await api("/api/documents")).documents; renderList(); } catch (e) { show($("l-msg"), e.message); }
+}
+function renderList() {
+  const q = $("l-q").value.trim().toLowerCase();
+  const rows = DOCS.filter((d) => !q || [d.id, d.name, d.roll, d.role].join(" ").toLowerCase().includes(q));
+  $("l-count").textContent = `${rows.length} of ${DOCS.length}`;
+  $("l-rows").innerHTML = rows.slice(0, 500).map((d) => `<tr><td>${esc(d.id)}<div class="muted">${esc(d.code)}</div></td><td>${esc(d.name)}</td><td>${esc(d.roll)}</td><td>${esc(d.role)}</td><td>${esc(nice(d.start))} – ${esc(nice(d.end))}</td><td>${esc(nice(d.issued))}</td><td>${!d.signatureOk ? '<span class="bad">Bad signature</span>' : d.revoked ? `<span class="bad">Revoked</span><div class="muted">${esc(d.revoked.reason)}</div>` : '<span class="good">Valid</span>'}</td><td><button class="small" data-act="pdf" data-id="${esc(d.id)}">PDF</button><button class="small" data-act="mail" data-id="${esc(d.id)}">Send mail</button>${d.revoked ? "" : `<button class="small" data-act="revoke" data-id="${esc(d.id)}">Revoke</button>`}<button class="small" data-act="delete" data-id="${esc(d.id)}">Delete</button></td></tr>`).join("");
+}
+$("l-q").oninput = renderList;
+$("l-rows").onclick = async (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const id = b.dataset.id;
+  try {
+    if (b.dataset.act === "pdf") await download(id);
+    if (b.dataset.act === "mail") {
+      const m = await api(`/api/mail/${encodeURIComponent(id)}`);
+      $("l-mail").style.display = "block";
+      $("l-mailtext").textContent = `To: ${m.to || "(no email saved)"}\nSubject: ${m.subject}\n\n${m.text}`;
+      $("l-mail").scrollIntoView({ behavior: "smooth" });
+    }
+    if (b.dataset.act === "revoke") {
+      const reason = window.prompt(`Revoke ${id}? Give a reason:`);
+      if (!reason) return;
+      await api("/api/revoke", { method: "POST", json: { id, reason } });
+      show($("l-msg"), `Revoked ${id}.`, true); await loadList();
+    }
+    if (b.dataset.act === "delete") {
+      const typed = window.prompt(`Delete ${id} for good? It will stop verifying. Type the ID to confirm:`);
+      if (!typed) return;
+      await api("/api/delete", { method: "POST", json: { id, confirmId: typed.trim() } });
+      show($("l-msg"), `Deleted ${id}.`, true); await loadList();
+    }
+  } catch (e) { show($("l-msg"), e.message); }
+};
+
+// Verify
+$("v-go").onclick = async () => {
+  try {
+    const r = await api(`/api/verify/${encodeURIComponent($("v-id").value.trim())}`);
+    const text = {
+      valid: () => `Genuine. ${r.id}\n${r.name}${r.roll ? " (Roll No. " + r.roll + ")" : ""}\n${r.role}, ${nice(r.start)} – ${nice(r.end)}\nSecurity code ${r.code}`,
+      revoked: () => `REVOKED on ${nice(r.revoked.date)}: ${r.revoked.reason}\n${r.id}, ${r.name}`,
+      tampered: () => `NOT GENUINE: the record for ${r.id} fails the signature check.`,
+      "not-found": () => `No document found with ID ${r.id}.`,
+      "invalid-format": () => `${r.id} is not a valid ID.`,
+    }[r.state]();
+    show($("v-msg"), text, r.state === "valid");
+  } catch (e) { show($("v-msg"), e.message); }
+};
+
+init().catch((e) => alert(e.message));
+</script>
+</body>
+</html>

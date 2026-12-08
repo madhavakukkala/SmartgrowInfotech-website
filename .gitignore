@@ -5,3 +5,14 @@ out/
 next-env.d.ts
 .DS_Store
 smartgrow-hostinger-upload.zip
+
+# Certificates tool (certificates/): personal data and private material never go in git
+certificates/node_modules/
+certificates/data/
+certificates/output/
+certificates/**/*.xlsx
+!certificates/templates/bulk-upload-template.xlsx
+certificates/**/*.pdf
+*.pem
+signature*.png
+records.json

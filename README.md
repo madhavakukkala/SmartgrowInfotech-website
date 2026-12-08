@@ -70,6 +70,7 @@ Everything reachable on the site: pages, home-page anchor sections, and system p
 | 26 | Brand guidelines | https://smartgrowinfotech.com/brand/ | Logos with downloads, colors, typography, voice |
 | 27 | Company (legacy) | https://smartgrowinfotech.com/company/ | Redirects to `/about` |
 | 28 | Not found | any unknown URL | Custom 404 (the star logo plays the zero in "4 0 4") |
+| 29 | Verify a certificate | https://smartgrowinfotech.com/verify/ | Check an internship certificate or offer letter by ID; QR codes link to `/verify/<ID>` |
 
 ## Project structure
 
@@ -139,6 +140,14 @@ Extracted from the reference site (codedale.tech) at roughly an 80/20 blend with
 2. **No invented facts.** Stats, quotes, and figures come from the brand file.
 3. Stipends, salary outcomes, and program durations are allowed; project delivery timelines are not.
 4. Social links, legal pages, and team names do not exist in the brand file, so the site does not show them (team page uses labeled placeholders).
+
+## Certificates and offer letters
+
+`certificates/` holds the tool that issues signed internship certificates and offer letters (single or bulk from Excel). It runs **only on the owner's computer** (`cd certificates && pnpm install && pnpm start`); see `certificates/README.md`. It is not part of the website build.
+
+- The signing key and signature live in `~/.sgit-certificates/`, never in this repo.
+- Student data (`certificates/data/`, `certificates/output/`, filled `.xlsx` files) is git-ignored. This repo is public: never force-add those files.
+- The public check is `/verify` + `public/api/verify.php`. The PHP reads `sgit-verify/records.json` from the folder **above** `public_html`, uploaded by hand after `pnpm export-verify`. A deploy never touches it.
 
 ## Deployment (Hostinger via GitHub)
 

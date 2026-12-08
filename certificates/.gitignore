@@ -1,0 +1,12 @@
+node_modules/
+# Personal data: never commit
+data/
+*.xlsx
+!templates/bulk-upload-template.xlsx
+issued-log*.xlsx
+# Generated PDFs, previews and bulk output
+*.pdf
+output/
+# Private key and signature live in ~/.sgit-certificates, never here
+*.pem
+signature*.png

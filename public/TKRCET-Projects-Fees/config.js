@@ -7,7 +7,7 @@ window.CONFIG = {
   contactPhone: "+919908787055",
 
   // UPI ID (VPA) that receives the money
-  upiId: "9573823328-3@ybl",
+  upiId: "9573823328-3@axl",
   payeeName: "SMARTGROW INFOTECH PRIVATE LIMITED",
 
   // Google Form "formResponse" URL

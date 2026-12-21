@@ -9,19 +9,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="box" id="box">
+<div class="center"><div class="box" id="box">
   <img class="logo" src="logo.png" alt="SmartGrow Infotech">
   <h1>Thank you!</h1>
+  <div class="bar"></div>
   <p>Please enter the <b>UTR ID</b> (12-digit UPI transaction / reference number) of your payment to complete your submission.</p>
-  <div id="sum" class="small" style="margin-bottom:14px"></div>
+  <div id="sum" class="sum"></div>
   <form id="f" novalidate>
-    <div class="row"><label class="n">UTR ID <span style="color:#f28225">*</span></label>
-      <input id="utr" inputmode="numeric" maxlength="12" placeholder="e.g. 412345678901" required></div>
-    <div class="err" id="err" style="padding:0 0 10px"></div>
-    <button class="pay" id="btn" type="submit" style="width:100%">Submit</button>
+    <label for="utr">UTR ID <span>*</span></label>
+    <input id="utr" inputmode="numeric" maxlength="12" placeholder="e.g. 412345678901" required>
+    <div class="err" id="err"></div>
+    <button class="pay" id="btn" type="submit">Submit</button>
   </form>
-  <p class="small" style="margin-top:14px">Find it in your UPI app under payment details (Google Pay: "UPI transaction ID", PhonePe: "UTR", Paytm: "UPI Ref No").</p>
-</div>
+  <p class="hint small">Find it in your UPI app under payment details (Google Pay: "UPI transaction ID", PhonePe: "UTR", Paytm: "UPI Ref No").</p>
+</div></div>
 <script src="config.js"></script>
 <script>
 (function () {
@@ -43,7 +44,7 @@
     fetch(C.formUrl, { method: "POST", mode: "no-cors", body: body })
       .then(function () {
         localStorage.removeItem("tkrcet_pending");
-        $("box").innerHTML = '<h1>Submitted ✔</h1><div class="ok">Your UTR ' + utr + ' has been recorded. Your payment will be verified by our team.</div><p><a href="./">Back to payment page</a></p>';
+        $("box").innerHTML = '<img class="logo" src="logo.png" alt="SmartGrow Infotech"><h1>Submitted ✔</h1><div class="bar"></div><div class="ok">Your UTR ' + utr + ' has been recorded. Your payment will be verified by our team.</div><p><a href="./">Back to payment page</a></p>';
       })
       .catch(function () {
         $("err").textContent = "Network error. Please try again.";
